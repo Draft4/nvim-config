@@ -23,6 +23,18 @@
         ],
         "description": "Aligned"
     },
+    "Frame": {
+        "prefix": [
+            "frame",
+            "\\begin{frame"
+        ],
+        "body": [
+            "\\begin{frame}",
+            "\t$0",
+            "\\end{frame}"
+        ],
+        "description": "Frame"
+    },
     "Cases": {
         "prefix": [
             "cas",
