@@ -1,5 +1,4 @@
--- 配色主题：gruvbox-material 为默认主题，其余 lazy，用 :Colorscheme（<leader>ut）切换。
--- LazyVim 自带的 <leader>uC 只能列出已加载的主题，:Colorscheme 会先把选中项加载出来。
+-- 配色主题：gruvbox-material 为默认主题，其余 lazy，用 LazyVim 自带 <leader>uC 切换。
 -- 公共的高亮补丁集中在 lua/config/theme.lua。
 local theme = require("config.theme")
 
@@ -8,10 +7,7 @@ return {
     "sainnhe/gruvbox-material",
     lazy = false,
     priority = 1000,
-    -- 备用主题默认 lazy，:colorscheme 前要先加载，:Colorscheme（<leader>ut）帮你做这件事
-    keys = { { "<leader>ut", "<cmd>Colorscheme<cr>", desc = "Colorscheme" } },
     init = function()
-      theme.register()
       vim.o.background = "dark"
       vim.g.gruvbox_material_background = "medium"
       vim.g.gruvbox_material_foreground = "material"
@@ -31,7 +27,6 @@ return {
             fg = p.fg0[1],
             bg = p.bg0[1],
             select = p.bg2[1],
-            dim = p.bg_dim[1],
             accent = p.yellow[1],
             orange = p.orange[1],
             red = p.red[1],
@@ -67,7 +62,6 @@ return {
           fg = colors.fg,
           bg = colors.bg,
           select = colors.bg_highlight,
-          dim = colors.bg_dark,
           accent = colors.yellow,
           orange = colors.orange,
           red = colors.red,

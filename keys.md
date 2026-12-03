@@ -472,8 +472,7 @@ UI / 选项切换：
 
 | 按键 | 作用 |
 | --- | --- |
-| `<leader>uC` | 选择 colorscheme（只能选到已加载的主题） |
-| `<leader>ut` | 切换配色主题（`:Colorscheme`，备份主题会先按需加载） |
+| `<leader>uC` | 选择配色主题（`snacks.picker`，自动列出并按需加载备用主题） |
 | `<leader>uf` | 开关自动格式化 |
 | `<leader>uF` | 开关当前 buffer 自动格式化 |
 | `<leader>us` | 拼写检查 |
@@ -533,11 +532,11 @@ LazyExtras 启用或禁用 extra 后，通常需要重启 Neovim 才能完全生
 
 - `lazyvim.plugins.extras.lang.clangd`
 - `lazyvim.plugins.extras.lang.python`
-- `lazyvim.plugins.extras.ui.dashboard-nvim`
+- `lazyvim.plugins.extras.lang.tex`
 
 ## 18. Dashboard 当前首页快捷键
 
-你本地覆盖了 dashboard 标题图案，但中心按钮仍是 LazyVim dashboard-nvim 的常用入口。
+使用 LazyVim 内置 `snacks.dashboard` 并自定义了首页标题图案，按钮保持 LazyVim 默认入口。
 
 | 首页按键 | 作用 |
 | --- | --- |
@@ -662,7 +661,6 @@ LazyExtras 启用或禁用 extra 后，通常需要重启 Neovim 才能完全生
 - LazyVim Extras：https://www.lazyvim.org/extras
 - LazyVim Python extra：https://www.lazyvim.org/extras/lang/python
 - LazyVim Clangd extra：https://www.lazyvim.org/extras/lang/clangd
-- LazyVim dashboard-nvim extra：https://www.lazyvim.org/extras/ui/dashboard-nvim
 - lazy.nvim Usage：https://lazy.folke.io/usage
 - Neovim change / yank / put 文档：https://neovim.io/doc/user/change/
 - Neovim editing 文档：https://neovim.io/doc/user/editing/

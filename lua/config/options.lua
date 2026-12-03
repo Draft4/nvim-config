@@ -13,17 +13,11 @@ local function configure_neovide()
     return
   end
 
-  vim.o.background = "dark"
   vim.o.guifont = "Maple Mono Normal NF CN:h15"
 
   vim.g.neovide_cursor_animation_length = 0.32
   vim.g.neovide_cursor_trail_size = 0.9
-  vim.g.neovide_cursor_antialiasing = true
-  vim.g.neovide_cursor_animation_in_insert_mode = true
 
-  vim.g.neovide_padding_top = 0
-  vim.g.neovide_padding_bottom = 0
-  vim.g.neovide_padding_left = 0
   vim.g.neovide_padding_right = 12
 
   vim.g.neovide_opacity = 0.85
@@ -39,11 +33,14 @@ local function configure_neovide()
   vim.g.neovide_proxy_icon = true
 end
 
--- 本地启动时 g:neovide 已经就绪；远程 headless nvim 是 Neovide 后 attach，补一次
-configure_neovide()
-vim.api.nvim_create_autocmd("UIEnter", {
-  group = vim.api.nvim_create_augroup("NeovideOptions", { clear = true }),
-  callback = function()
-    vim.schedule(configure_neovide)
-  end,
-})
+-- 本地启动时 g:neovide 已就绪；远程 headless nvim 由 Neovide 后 attach，等 UIEnter 时再应用
+if vim.g.neovide then
+  configure_neovide()
+else
+  vim.api.nvim_create_autocmd("UIEnter", {
+    group = vim.api.nvim_create_augroup("NeovideOptions", { clear = true }),
+    callback = function()
+      vim.schedule(configure_neovide)
+    end,
+  })
+end
