@@ -1,6 +1,6 @@
 # Neovim / LazyVim 快捷键与基础操作速查
 
-更新时间：2026-06-08  
+更新时间：2026-12-03  
 当前配置来源：本目录 `lazyvim.json`、`lua/config/keymaps.lua`，以及当前已安装 LazyVim 的实际 keymap 抽取结果。  
 当前 `<leader>` 是空格键 `<Space>`，`<localleader>` 是反斜杠 `\`。
 
@@ -472,7 +472,8 @@ UI / 选项切换：
 
 | 按键 | 作用 |
 | --- | --- |
-| `<leader>uC` | 选择 colorscheme |
+| `<leader>uC` | 选择 colorscheme（只能选到已加载的主题） |
+| `<leader>ut` | 切换配色主题（`:Colorscheme`，备份主题会先按需加载） |
 | `<leader>uf` | 开关自动格式化 |
 | `<leader>uF` | 开关当前 buffer 自动格式化 |
 | `<leader>us` | 拼写检查 |
